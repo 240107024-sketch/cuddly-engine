@@ -1,0 +1,6 @@
+/build/
+/lib/
+/data/uci-activity.csv
+*.db
+*.db-shm
+*.db-wal

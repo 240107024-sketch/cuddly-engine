@@ -1,0 +1,90 @@
+{
+  "SQLite": [
+    {
+      "initial": 16808,
+      "queries": 151281,
+      "start": "2010-12-01",
+      "days": 374,
+      "end": "2011-12-09",
+      "updates": 16809,
+      "validated": true,
+      "fenwickMs": 5.270736,
+      "prefixMs": 1.651061
+    },
+    {
+      "initial": 16808,
+      "queries": 16809,
+      "start": "2010-12-01",
+      "days": 374,
+      "end": "2011-12-09",
+      "updates": 16809,
+      "validated": true,
+      "fenwickMs": 0.86892,
+      "prefixMs": 0.908949
+    }
+  ],
+  "SQLite example": {
+    "current": {
+      "purchased": 59407,
+      "invoiced": 59407,
+      "returned": 0,
+      "net": 59407,
+      "cancelled": 1356,
+      "notCollected": 0,
+      "returnRate": null
+    },
+    "previous": {
+      "purchased": 34875,
+      "invoiced": 34875,
+      "returned": 0,
+      "net": 34875,
+      "cancelled": 2595,
+      "notCollected": 0,
+      "returnRate": null
+    }
+  },
+  "PostgreSQL": [
+    {
+      "updates": 16809,
+      "validated": true,
+      "fenwickMs": 4.982838,
+      "prefixMs": 1.641132,
+      "initial": 16808,
+      "queries": 151281,
+      "start": "2010-12-01",
+      "days": 374,
+      "end": "2011-12-09"
+    },
+    {
+      "updates": 16809,
+      "validated": true,
+      "fenwickMs": 0.867729,
+      "prefixMs": 0.850532,
+      "initial": 16808,
+      "queries": 16809,
+      "start": "2010-12-01",
+      "days": 374,
+      "end": "2011-12-09"
+    }
+  ],
+  "PostgreSQL example": {
+    "current": {
+      "purchased": 59407,
+      "invoiced": 59407,
+      "returned": 0,
+      "net": 59407,
+      "cancelled": 1356,
+      "notCollected": 0,
+      "returnRate": null
+    },
+    "previous": {
+      "purchased": 34875,
+      "invoiced": 34875,
+      "returned": 0,
+      "net": 34875,
+      "cancelled": 2595,
+      "notCollected": 0,
+      "returnRate": null
+    }
+  }
+}

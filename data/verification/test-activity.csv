@@ -1,0 +1,4 @@
+id,date,sku,zone,type,quantity,purchase_id
+verify-may,2026-05-20,CHECK-001,Almaty,PURCHASE,30,
+verify-june,2026-06-20,CHECK-001,Almaty,PURCHASE,40,
+verify-return,2026-07-01,CHECK-001,Almaty,RETURN,5,verify-june

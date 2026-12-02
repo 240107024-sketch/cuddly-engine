@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: cuddly-engine-inventory
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: checksPass
+    healthCheckPath: /api/meta

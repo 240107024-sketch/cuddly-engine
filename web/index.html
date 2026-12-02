@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory Activity Analyzer</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a href="/" class="brand"><span class="logo" aria-hidden="true">▥</span> Stockroom</a>
+  <span id="db" class="connection">Connecting…</span>
+</header>
+<main>
+  <div class="heading">
+    <div><h1>Inventory activity</h1><p>Track purchases, trace returns, and compare performance across zones.</p></div>
+    <button type="button" id="demo" class="primary">Load UCI sample</button>
+  </div>
+  <nav class="tabs" aria-label="Workspace">
+    <button data-panel="overview" class="selected" aria-pressed="true">Overview</button>
+    <button data-panel="imports" aria-pressed="false">Data imports</button>
+    <button data-panel="experiments" aria-pressed="false">Experiments</button>
+  </nav>
+  <p id="status" role="status" hidden></p>
+  <section id="overview">
+    <form id="filters" class="panel controls">
+      <div class="scope">
+        <label>Product<select name="sku" id="sku"><option value="">All products</option></select></label>
+        <label>Zone<select name="zone" id="zone"><option value="">All zones</option></select></label>
+      </div>
+      <div class="dates">
+        <fieldset><legend>Current period</legend>
+          <label>From<input required type="date" name="start"></label>
+          <label>To<input required type="date" name="end"></label>
+        </fieldset>
+        <fieldset><legend>Comparison period</legend>
+          <label>From<input required type="date" name="previousStart"></label>
+          <label>To<input required type="date" name="previousEnd"></label>
+        </fieldset>
+        <button class="primary" type="submit">Compare periods</button>
+      </div>
+    </form>
+
+    <div class="metrics" id="metrics" aria-live="polite"></div>
+    <section class="panel chart-panel">
+      <div class="section-title"><div><h2>Activity over time</h2><p>Returns are attributed to the original purchase date.</p></div>
+      <div class="legend"><span>Purchased</span><span>Returned</span><span>Cancelled</span></div></div>
+      <canvas id="chart" role="img" aria-label="Purchases, returns and cancellations in the current period"></canvas>
+      <p id="extra" class="muted"></p>
+    </section>
+    <section class="panel">
+      <div class="section-title"><div><h2>Recent operations</h2><p>Up to 60 records for the current period and selected filters.</p></div></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Operation ID</th><th>Date</th><th>Attributed date</th><th>SKU</th><th>Zone</th><th>Type</th><th>Units</th><th><span class="sr">Action</span></th></tr></thead>
+        <tbody id="operations"></tbody>
+      </table></div>
+    </section>
+  </section>
+  <section id="imports" hidden>
+    <div class="import-grid">
+      <form class="panel importer" data-import="catalog">
+        <h2>Product catalog</h2><p>Import a UTF-8 CSV with SKU and product name.</p>
+        <label>Catalog file<input required type="file" accept=".csv,text/csv"></label>
+        <div class="actions"><button class="primary">Import catalog</button><a href="/data/catalog-template.csv" download>Download template</a></div>
+        <pre aria-live="polite"></pre>
+      </form>
+      <form class="panel importer" data-import="activity">
+        <h2>Zone activity</h2><p>Import purchases, linked returns, cancellations or uncollected orders. Import the product catalog first.</p>
+        <label>Activity file<input required type="file" accept=".csv,text/csv"></label>
+        <div class="actions"><button class="primary">Import activity</button><a href="/data/activity-template.csv" download>Download template</a></div>
+        <pre aria-live="polite"></pre>
+      </form>
+    </div>
+    <section class="panel source"><h2>UCI Online Retail sample</h2>
+      <p>The sample uses shipping countries as zones. Invoiced units are used as purchases. UCI identifies cancellations and provides no original purchase IDs for them. The sample therefore has no verified returns and cannot establish its actual return rate. Use a store export with linked returns for that calculation.</p>
+      <a href="https://archive.ics.uci.edu/dataset/352/online+retail">View the dataset source</a>
+    </section>
+  </section>
+  <section id="experiments" hidden>
+    <section class="panel">
+      <div class="section-title"><div><h2>Fenwick Tree vs. Prefix Sums</h2><p>Replay real quantities on real dates from the imported records. Both results are checked against direct summation.</p></div>
+      <button type="button" id="run" class="primary">Run benchmark</button></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Range queries</th><th>Updates</th><th>Calendar days</th><th>Fenwick median</th><th>Prefix median</th><th>Correctness</th></tr></thead>
+        <tbody id="results"><tr><td colspan="6">Load data and run the benchmark.</td></tr></tbody>
+      </table></div>
+      <p class="muted">Seven timed trials after three warm-ups. Database access and correctness checks are outside the timer.</p>
+    </section>
+  </section>
+</main>
+<dialog id="edit"><form class="panel" id="edit-form">
+  <h2>Correct quantity</h2><p id="edit-id"></p>
+  <label>Units<input type="number" required min="1" max="2147483647" name="quantity"></label>
+  <p id="edit-error" role="alert"></p>
+  <div class="actions"><button class="primary">Save correction</button><button type="button" id="close-edit">Cancel</button></div>
+</form></dialog>
+</body>
+</html>
